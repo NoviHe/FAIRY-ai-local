@@ -1,0 +1,13 @@
+[workspace]
+members = ["apps/fairy-cli", "apps/fairy-desktop", "crates/fairy-core", "crates/fairy-inference", "crates/fairy-memory", "crates/fairy-platform", "crates/fairy-voice"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+fairy-core = { path = "crates/fairy-core" }
+fairy-inference = { path = "crates/fairy-inference" }
+fairy-platform = { path = "crates/fairy-platform" }
+gpui = "=0.3.0"
+gpui_platform = "=0.3.0"

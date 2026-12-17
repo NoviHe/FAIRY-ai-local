@@ -1,0 +1,8 @@
+[package]
+name = "fairy-voice"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+cpal = { version = "=0.18.2", default-features = false }
+whisper-rs = { version = "=0.16.0", default-features = false }

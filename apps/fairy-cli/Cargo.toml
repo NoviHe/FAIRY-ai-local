@@ -1,0 +1,10 @@
+[package]
+name = "fairy-cli"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+fairy-core.workspace = true
+fairy-inference.workspace = true
+fairy-platform.workspace = true
+fairy-memory = { path = "../../crates/fairy-memory" }

@@ -1,0 +1,15 @@
+# FAIRY Blue — UI implementation specification
+
+Prototype: FAIRY-prototype.html. Open locally in a browser; no server, network, AI engine or repository access required. All state is in memory and resets on reload. Wireframe is a grayscale structural preview, not a separate layout. Avatar upload previews a local image only. Hardware, provider, benchmark and voice actions are simulated.
+
+## Tokens
+Background #080F24; surface #101B38; elevated #18264A; primary #313BFF; interactive #316CFF; secondary text #929DD9; text #E6E8F3; border #344570. Segoe UI Variable 14px, Cascadia Mono for telemetry; spacing 4/8/12/16/24/32; radius 6–8; sidebar 216/56; inspector 280; default 1280×800; minimum 960×600. Use accessible focus, contrast and reduced motion. Keep status text alongside color.
+
+## Component mapping (conceptual, verify installed GPUI Kit APIs)
+AppShell: GPUI layout, titlebar, sidebar, inspector, statusbar. Kit: button, input, select, checkbox, dialog, tooltip, scroll, table where available. Custom: FairyCore (replaceable SVG/PNG), streaming chat, resource meter, provider row, compact window. Use Windows Design Skill already installed in the Codex environment; inspect its instructions before coding. No WebView in production.
+
+## Views and contracts
+Chat: session, streaming, cancel, PTT, attachment, empty state. Agents: provider registry, capability, approval, task history. Memory: search, CRUD and explicit deletion. Automation: routines, enable, run, logs. System: real telemetry, profiles. AI Engine: managed llama.cpp CUDA process, model selection, install/update approval, configuration, logs, benchmark. Settings: theme, avatar, voice, privacy. Compact: chat/voice only, restore workspace. Tray/hotkey is a later native integration, not simulated here.
+
+## Codex CLI execution prompt
+Audit existing AGENTS.md, progress, Rust/GPUI/GPUI Kit versions, Windows Design Skill and UI structure read-only. Preserve V2.0 optimization and V2.0.1 llama.cpp migration. Use this HTML only as a visual/interaction reference. Report minimal changes before implementation. Map components to actual APIs, do not invent dependencies. Implement design tokens and shell first, then Chat, remaining views, compact mode and accessibility. Bind UI to existing typed Rust state and asynchronous commands; never block UI thread. Keep provider/engine/permission policy in core. Do not expose credentials or execute arbitrary commands from UI. Add empty/loading/error states, confirmation for external actions and destructive changes, and tests. Keep unimplemented features clearly labeled, no fake telemetry in production. Use 2D animation capped at 30 FPS active, idle static or 15 FPS, stop when hidden or Gaming. Benchmark actual RAM/VRAM/latency on Ryzen 5 3600XT, RTX 2060 6GB, RAM 16GB. Start with context 4096, threads 6, parallel 1, batch 256, ubatch 128, auto GPU offload; validate KV q8_0 and Q5_K_M versus Q4_K_M. Do not claim optimization until measured. Preserve rollback and do not advance roadmap gates without verification.
